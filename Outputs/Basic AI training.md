@@ -56,7 +56,7 @@ Here are the advanced concepts regarding algorithmic bias and ML governance to e
 
 --- 
 
-### RAG - Retrival Augmented Generation
+### RAG - Retrieval Augmented Generation
 [Video](https://www.youtube.com/watch?v=T-D1OfcDW1M)
 
 * **RAG Architecture** : A composite infrastructure pattern that bridges deterministic enterprise storage with probabilistic models by injecting private data into the LLM’s context window at runtime.
@@ -137,7 +137,7 @@ As you deploy Vector Databases at enterprise scale, you will need to optimize fo
 
 ---
 
-### Word Embeding
+### Word Embedding
 [Video](https://www.youtube.com/watch?v=wgfSDrqYMJ4)
 
 * **Word Embeddings** : A mathematical technique that represents words as dense arrays of floating-point numbers (vectors) so that machine learning algorithms can process them, positioning semantically similar words close together in vector space.
@@ -202,7 +202,7 @@ As you scale these systems in a platform environment, here are the advanced engi
 
 ---
 
-### MCP - Model context Protocol (vs API - Application Programing interface)
+### MCP - Model context protocol (vs API - Application programming interface)
 [Video](https://www.youtube.com/watch?v=7j1t3UZA1TY)
 
 [Video 2](https://www.youtube.com/watch?v=FLpS7OfD5-s)
@@ -227,32 +227,111 @@ Advanced Terms and Concepts to Learn Later
 
 [Video](https://www.youtube.com/watch?v=qAF1NjEVHhY)
 
+* **LangChain** : An orchestration framework that strings LLM operations together sequentially using a Directed Acyclic Graph (DAG) architecture, ideal for predictable data-processing pipelines like standard RAG.
+* **LangGraph** : A specialized extension of LangChain designed for multi-agent systems, utilizing a cyclical graph architecture that supports loops, conditional routing, and complex decision-making.
+* **Nodes and Edges** : The structural components of LangGraph; Nodes represent specific actions or agents, while Edges define the conditional logic governing how execution transitions between Nodes.
+* **State Component** : The core persistent memory object in LangGraph that is globally accessible, allowing all nodes to read and modify context dynamically throughout unpredictable execution loops.
+
+Advanced Framework Concepts to Explore Next
+
+* **Human-in-the-Loop (HITL) Checkpoints** : A LangGraph feature that allows the execution graph to halt at a specific node, serialize its state to a database, and wait for explicit human API approval before proceeding to a dangerous action (like executing infrastructure code).
+* **Multi-Agent Orchestration** : Designing a LangGraph topology where multiple distinct LLM instances (e.g., a "Coder" agent and a "Reviewer" agent) converse and critique each other's work recursively until the global state passes a quality threshold.
+* **LangSmith** : The observability and tracing platform built by the LangChain team; it is critical for debugging cyclical LangGraph applications by visualizing the exact sequence of nodes visited, the state mutations, and the token usage per step.
+* **Semantic Router** : An optimization technique used at the head of a LangChain or LangGraph pipeline that uses fast, cheap embedding models (rather than slow LLMs) to mathematically classify the user's intent and route the request to the correct sub-graph.
 
 ---
 
+### Ollama
+
+[Video](https://www.youtube.com/watch?v=5RIOQuHOihY)
+
+* **Ollama** : A lightweight, open-source toolchain that acts as a package manager and local inference server, allowing developers to easily download and run LLMs directly on their own hardware.
+* **Ollama CLI** : The command-line interface that abstracts the complexity of model deployment into simple commands (like `ollama run`), mimicking the developer experience of Docker.
+* **Modelfile** : A declarative configuration file (similar to a Dockerfile) used to customize base models with specific system prompts, parameters, and metadata.
+* **Localhost REST API** : The background server Ollama spins up on port `11434`, allowing external orchestration frameworks (like LangChain) to interface with the local model exactly as they would with a cloud API.
+* **Data Sovereignty / Privacy** : The primary enterprise use case for local tools like Ollama; ensuring sensitive data processed by an LLM never leaves the secure on-premise network perimeter.
+
+Advanced Architecture Concepts to Explore Next
+
+* **GGUF (GPT-Generated Unified Format)** : The specific binary file format Ollama uses under the hood to store quantized models. It is optimized for rapid loading and execution on both CPUs and Apple Silicon (Metal) without requiring dedicated NVIDIA hardware.
+* **KV Cache Offloading in `llama.cpp**` : The underlying C++ inference engine powering Ollama (`llama.cpp`) utilizes advanced memory management to seamlessly split a model across your GPU VRAM and your slower system CPU RAM if the model is too big for the GPU alone.
+* **Open WebUI** : A highly popular, locally hosted web interface (often deployed as a container alongside Ollama) that provides a ChatGPT-like user experience for interacting with your locally running models, complete with built-in RAG document ingestion capabilities.
+
+---
+
+### LLM Evaluation, Benchmarking & Local testing
+
+[Video](https://www.youtube.com/watch?v=pYax2rupKEY)
+
+* **Cost-Speed-Intelligence Trade-off** : The core infrastructure compromise where massive foundation models deliver superior reasoning at the expense of high VRAM consumption and slower token throughput, whereas smaller models maximize concurrency and lower latency for defined workloads.
+* **Chatbot Arena (LMSYS)** : A crowdsourced evaluation platform that ranks models using blind, randomized human A/B testing and an Elo rating system, measuring real-world utility while avoiding static benchmark gaming.
+* **Artificial Analysis** : An independent benchmarking platform that indexes commercial and open-weight models across key operational metrics: tokens-per-second, time-to-first-token (TTFT), cost per million tokens, and reasoning quality.
+* **Open LLM Leaderboard** : Hugging Face's standardized evaluation platform for open-source models, providing filtering by parameter size, precision, and architectural attributes to determine whether a model can fit onto target hardware.
+
+Advanced Evaluation and Selection Concepts to Explore Next
+
+* **LLM-as-a-Judge** : An automated evaluation architecture where a high-parameter frontier model programmatically scores the responses of smaller, domain-specific models against defined rubrics, hallucinations, and ground-truth references.
+* **Model Cascading / Dynamic Routing** : An inference gateway pattern that inspects incoming prompt complexity to route lightweight queries to fast, low-cost 8B models while escalating ambiguous or high-reasoning tasks to larger 70B+ models.
+* **Automated Evals Pipeline (Promptfoo / DeepEval)** : Continuous Integration test frameworks that execute regression suites against LLM outputs, enforcing schema validation, guardrails, and latency SLAs prior to deploying model updates.
+* **Data Contamination Analysis** : Auditing techniques used to detect whether benchmark questions were present in a model's pre-training corpus, identifying false-positive performance spikes on public leaderboards.
+* **MT-Bench & Arena-Hard** : Multi-turn evaluation benchmarks specifically designed to measure a model's ability to maintain context, follow complex multi-step instructions, and adapt to feedback across ongoing conversational sessions.
+
+[Artificial Analysis site](https://artificialanalysis.ai)
+
+[Arena AI](https://arena.ai)
+
+[Hugging Face](https://huggingface.co)
+
+[Open LLM leaderboard](https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard#/)
+
+[Ollama](https://ollama.com)
+
+---
+
+### LLM & AI Agents
+
+[Video](https://www.youtube.com/watch?v=_pEEJu-2KKM) - kind of a confusing video yet the key points worth it.
+
+* **Large Language Model (LLM)** : A stateless, highly parameterized neural network (transformer) that maps language into multi-dimensional math to probabilistically predict text based on massive pre-training.
+* **AI Agent** : An autonomous, event-driven microservice wrapper around an LLM that is given a specific role, access to external tools, and the ability to make non-deterministic execution decisions.
+* **Agentic Workflow** : An asynchronous, non-linear architecture where multiple specialized agents (e.g., Extraction, Splitting, Matching) collaborate on an event bus rather than executing in a rigid, traditional sequential pipeline.
+* **Document Intelligence** : The process of combining computer vision (OCR), NLP, and LLM-powered extraction agents to transform massive, messy unstructured files (PDFs, tables) into clean, structured data models.
+
+Advanced Architecture Concepts to Explore Next
+
+* **Multi-Agent Communication Protocols:** How agents actually talk to each other on the cluster. While humans use chat, agents often use standardized JSON schemas or framework-specific communication buses (like AutoGen or LangGraph's global state) to pass context.
+* **Agent Tool Calling (Function Calling):** The specific LLM capability where a model is fine-tuned to output a precise JSON object matching a REST API signature, allowing the Agent to autonomously execute commands.
+* **Reflexion and Self-Correction:** An agentic pattern where an "Actor" agent generates an output, and a separate "Critic" agent evaluates it against a rubric. If it fails, the Critic sends the error back to the Actor to try again before passing the final data downstream.
+* **Stateful Memory Management:** Since LLMs are stateless, platform engineers must build external memory architectures (short-term memory in Redis, long-term semantic memory in Vector DBs) that the Agent can query to maintain context over long-running asynchronous tasks.
+
+---
+
+### Gradient Descent
+
+---
 
 HBM3 - should at AI platform training?
 
 ---
 
-vllm - should at AI platform training?
+vLLM - should be in AI platform training?
 
 --- 
 
-llmd - should at AI platform training?
+llm-d - should be in AI platform training?
 
 --- 
 
-Tranformers
+Transformers - here
 
 ---
 
-Harness
+Harness - should be at building with AI?
 
 ---
 
-Skill
+Skill - should be at the building with AI?
 
 ---
 
-Agents
+Quantization - should be at AI platform training?
