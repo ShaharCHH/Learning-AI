@@ -164,7 +164,7 @@ Advanced Infrastructure Concepts to Explore Next
 
 ---
 
-### Back-propagation
+### Backpropagation
 [Video](https://www.youtube.com/watch?v=S5AGN9XfPK4)
 
 * **Backpropagation** : The foundational algorithm used to train neural networks by calculating the output error and distributing it backward through the layers to update parameters.
@@ -183,6 +183,23 @@ As you begin managing distributed training workloads and optimizing clusters, he
 * **Learning Rate Schedulers** : Algorithms that dynamically adjust the step size of gradient descent over time, often starting large to learn quickly and shrinking (annealing) later to fine-tune the parameters without overshooting the optimal values.
 
 ---
+
+### Gradient Descent
+
+* **Gradient Descent** : The primary optimization algorithm running on GPUs that iteratively adjusts a neural network's weights in the mathematical direction that minimizes the cost function (error).
+* **Cost Function** : A mathematical representation of how inaccurate a model's predictions are, visualized as a landscape where the lowest point (the minimum) represents the highest accuracy.
+* **Learning Rate** : A crucial hyperparameter that dictates the "step size" the algorithm takes downhill; if too low, training takes forever; if too high, the algorithm overshoots the minimum and becomes unstable.
+* **Mini-Batch Gradient Descent** : The standard cluster training method that splits data into smaller chunks, requiring platform engineers to tune the batch size to perfectly saturate GPU VRAM without causing Out-of-Memory crashes.
+* **Exploding / Vanishing Gradients** : Mathematical training failures where the calculated error updates become either exponentially too large (crashing the job) or infinitesimally too small (halting the learning process entirely).
+
+Advanced Training Concepts to Explore Next
+
+* **Adam Optimizer (Adaptive Moment Estimation)** : The modern evolution of basic Gradient Descent. Instead of a single static learning rate, Adam dynamically calculates a custom, adaptive learning rate for every individual parameter in the network, significantly speeding up convergence.
+* **Gradient Clipping** : An infrastructure-level safety mechanism applied during training that enforces a hard mathematical ceiling on gradient values to prevent the "exploding gradient" problem from destroying days of GPU compute.
+* **Learning Rate Warmup & Annealing** : A scheduling technique where the learning rate starts near zero, slowly ramps up to full speed (warmup) to prevent early instability, and then gradually decays (annealing) to settle precisely into the global minimum.
+
+---
+
 
 ### RAG vs Fine Tuning vs Prompt Engineering
 [Video](https://www.youtube.com/watch?v=zYGDpG-pTho)
@@ -306,7 +323,7 @@ Advanced Architecture Concepts to Explore Next
 
 ---
 
-### Gradient Descent
+
 
 ---
 
