@@ -200,6 +200,25 @@ Advanced Training Concepts to Explore Next
 
 ---
 
+### Loss function
+
+[Video](https://www.youtube.com/watch?v=v_ueBW_5dLg)
+
+* **Loss Function** : The mathematical equation that tracks the degree of error between an AI model's predicted output and the actual ground-truth value, serving as the feedback mechanism that guides the learning process.
+* **Ground Truth** : The actual, correct label or value in your supervised training dataset that the model's predictions are constantly measured against.
+* **MSE (Mean Squared Error)** : A regression loss function that squares the differences between predictions and reality, heavily penalizing large errors and outliers.
+* **MAE (Mean Absolute Error)** : A regression loss function that calculates the absolute difference without squaring, providing a stable metric that isn't overly skewed by extreme data outliers.
+* **Cross-Entropy Loss** : The standard classification loss function that calculates the gap in uncertainty between the model's predicted probability and the absolute certainty of the ground-truth label.
+* **Hinge Loss** : A classification loss function that encourages a model to be confidently correct by maximizing the mathematical margin separating binary categories.
+
+Advanced Evaluation & Optimization Concepts to Explore Next
+
+* **Log-Cosh Loss** : An advanced regression loss function that works similarly to Huber Loss but is mathematically smoother, making it highly preferred for certain gradient-based optimization algorithms that require continuous second derivatives.
+* **Focal Loss** : A specialized classification loss function designed specifically for highly imbalanced datasets (e.g., detecting a rare disease where 99% of the data is healthy), forcing the model to heavily penalize errors on the minority class.
+* **Regularization Terms (L1/L2)** : Mathematical penalties added directly to the loss function equation during training that force the model to keep its weights small, preventing the model from "memorizing" the training data (overfitting).
+* **Contrastive Loss** : The specific loss function used to train Embedding Models (like CLIP). Instead of comparing to a ground truth, it mathematically forces similar data points closer together in vector space while pushing dissimilar points further apart.
+
+---
 
 ### RAG vs Fine Tuning vs Prompt Engineering
 [Video](https://www.youtube.com/watch?v=zYGDpG-pTho)
@@ -323,7 +342,21 @@ Advanced Architecture Concepts to Explore Next
 
 ---
 
+### Obsidian - should be at the building with AI guide?
 
+[Video](https://www.youtube.com/watch?v=4Hvkv_I8QDE)
+
+* **Obsidian Vault** : A local directory of plain-text Markdown files functioning as a highly connected, flat-file database that requires zero proprietary infrastructure to read or write.
+* **Markdown (.md)** : The universal, lightweight markup language used by Obsidian, which is perfectly optimized for LLM context windows and native generation.
+* **AI Second Brain** : A read-only RAG architecture where an AI agent ingests a user's personal vault to provide hyper-personalized answers and analysis based on their private notes.
+* **LLM Wiki** : A fully autonomous agentic architecture where the LLM is completely responsible for ingesting raw data, generating interlinked concept pages, updating indexes, and maintaining the health of the file system.
+* **Linting (Wiki Maintenance)** : An automated operation where an AI agent scans the vault to find contradictions, delete outdated claims, and fix orphaned pages to maintain the health of the Knowledge Graph.
+
+Advanced Infrastructure Concepts to Explore Next
+
+* **Markdown-Aware Semantic Chunking:** When deploying RAG over an Obsidian Vault, standard character-count chunking destroys the context. You must explore chunking strategies that respect Markdown headers (`##`) and bullet points to keep semantic meaning intact before vectorization.
+* **Knowledge Graph (GraphRAG) Traversal:** Because Obsidian uses bi-directional links, you can deploy advanced GraphRAG architectures. Instead of relying solely on mathematical vector similarity, the agent can explicitly traverse the hard links between files to pull highly accurate, multi-hop context.
+* **Local Agentic File I/O (stdio vs APIs):** When connecting agents like Claude Code to a local vault, the agent communicates via standard input/output streams (reading the OS file system directly) rather than making network requests over HTTP, bypassing massive latency and security bottlenecks.
 
 ---
 
