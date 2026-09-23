@@ -21,6 +21,8 @@ Advanced Infrastructure Concepts to Explore Next
 
 [Long Video](https://www.youtube.com/watch?v=eKuFqQKYRrA)
 
+[Site 2 - COT](https://www.promptingguide.ai/techniques/cot)
+
 * **Prompt Engineering** : The systematic process of designing and optimizing the natural language instructions sent to an LLM to reliably control its non-deterministic output and behavior.
 * **Context Engineering** : The evolution of prompt engineering that focuses on programmatically constructing the full payload sent to the LLM, balancing dynamic user inputs, retrieved knowledge, and system instructions within finite token limits.
 * **System Prompt** : The foundational, root-level instructions (usually hardcoded by the platform engineer) that define the AI agent's core identity, API output schemas, and security guardrails before it ever sees a user's request.
@@ -99,3 +101,5 @@ Advanced Architecture Concepts to Explore Next
 * **Open WebUI** : A highly popular, locally hosted web interface (often deployed as a container alongside Ollama) that provides a ChatGPT-like user experience for interacting with your locally running models, complete with built-in RAG document ingestion capabilities.
 
 ---
+
+[Choosing the right LLM - failure analysis on a toaster](https://developers.redhat.com/articles/2025/09/02/your-llm-too-large-how-i-generate-production-ready-failure-analysis-toaster#)
