@@ -6,7 +6,7 @@
 * **PagedAttention** : A memory management technique used by inference engines to handle the KV Cache without VRAM fragmentation, operating much like an OS managing virtual memory pages.
 * **Continuous Batching** : A dynamic scheduling method that injects new requests into the GPU pipeline the exact millisecond another finishes, maximizing hardware utilization.
 * **Tensor Parallelism** : The practice of distributing massive model weights across multiple GPUs, which requires high-bandwidth, microsecond-latency East-West cluster networking.
-* **MCP Servers** : Agentic integration bridges that safely connect the probabilistic GenAI model to your deterministic cluster environments, databases, or CI/CD pipelines.
+* **MCP Servers** : Agentic integration bridges that safely connect the probabilistic GenAI model to your deterministic cluster environments, databases, CI/CD pipelines or any other app.
 
 Here are the advanced Generative AI infrastructure and serving concepts to explore as you scale your clusters:
 
