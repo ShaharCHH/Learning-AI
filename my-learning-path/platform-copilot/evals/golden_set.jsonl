@@ -1,0 +1,2 @@
+{"id": "q001", "question": "How do I drain a node before maintenance without evicting DaemonSet pods?", "type": "lookup", "expected_sources": ["corpus/openshift/nodes/drain.md"], "key_facts": ["oc adm drain", "--ignore-daemonsets"]}
+{"id": "q002", "question": "What is our GPU quota policy for the finance team?", "type": "unanswerable", "expected_sources": [], "key_facts": ["says it does not know"]}
