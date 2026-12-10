@@ -360,3 +360,8 @@ Advanced Infrastructure Concepts to Explore Next
 ### Prefill
 
 ---
+
+### Sampling
+
+[site](https://www.dataquest.io/blog/what-is-data-sampling-and-how-is-it-used-in-ai/)
+
