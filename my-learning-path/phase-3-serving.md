@@ -6,11 +6,11 @@ Last reviewed: 2026-12-09
 **Phase output:** `platform-copilot` v0.3 running on OpenShift AI, a benchmark table,
 a quality-vs-quantization result, an ADR and a 1-page cost model.
 
-Team-guide vocabulary: [VRAM](../Outputs/Basic%20AI%20training.md#vram) ·
-[Prefill](../Outputs/Basic%20AI%20training.md#prefill) ·
-[Quantization](../Outputs/Basic%20AI%20training.md#quantization) ·
-[Parameter count](../Outputs/Basic%20AI%20training.md#parameter-count) ·
-[Performance & cost](../Outputs/Building%20with%20AI.md#performance--cost)
+Team-guide vocabulary: [VRAM](../Guides/Basic%20AI%20training.md#vram) ·
+[Prefill](../Guides/Basic%20AI%20training.md#prefill) ·
+[Quantization](../Guides/Basic%20AI%20training.md#quantization) ·
+[Parameter count](../Guides/Basic%20AI%20training.md#parameter-count) ·
+[Performance & cost](../Guides/Building%20with%20AI.md#performance--cost)
 
 > If a lab GPU (e.g. a slot on the team's L40S) becomes available, use it for weeks 10–11
 > instead of renting.

@@ -6,11 +6,11 @@ Last reviewed: 2026-12-09
 **Phase output:** `platform-copilot` v0.2 with a CI eval gate, quality delta vs the v0.1
 baseline, judge–human agreement %, agent task success rate.
 
-Team-guide vocabulary: [Evals](../Outputs/Building%20with%20AI.md#evals) ·
-[Retrieval](../Outputs/Building%20with%20AI.md#retrieval) ·
-[Agents](../Outputs/Building%20with%20AI.md#agents) ·
-[MCP](../Outputs/Building%20with%20AI.md#mcp) ·
-[Observability](../Outputs/Building%20with%20AI.md#observability)
+Team-guide vocabulary: [Evals](../Guides/Building%20with%20AI.md#evals) ·
+[Retrieval](../Guides/Building%20with%20AI.md#retrieval) ·
+[Agents](../Guides/Building%20with%20AI.md#agents) ·
+[MCP](../Guides/Building%20with%20AI.md#mcp) ·
+[Observability](../Guides/Building%20with%20AI.md#observability)
 
 ---
 

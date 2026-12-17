@@ -7,12 +7,13 @@ Last reviewed: 2026-12-09
 retrieval hit@5, answer correctness on 30 questions, $ and p50 latency per query.
 
 Team-guide vocabulary this phase uses (read the term, skip the rest):
-[Token](../Outputs/Basic%20AI%20training.md#token) ·
-[Context window](../Outputs/Basic%20AI%20training.md#context-window) ·
-[Word embedding](../Outputs/Basic%20AI%20training.md#word-embedding) ·
-[Vector DB](../Outputs/Basic%20AI%20training.md#vector-db) ·
-[RAG](../Outputs/Basic%20AI%20training.md#rag---retrieval-augmented-generation) ·
-[API fundamentals](../Outputs/Building%20with%20AI.md#api-fundamentals)
+[Token](../Guides/Basic%20AI%20training.md#token) ·
+[Context window](../Guides/Basic%20AI%20training.md#context-window) ·
+[Sampling](../Guides/Basic%20AI%20training.md#sampling) ·
+[Word embedding](../Guides/Basic%20AI%20training.md#word-embedding) ·
+[Vector DB](../Guides/Basic%20AI%20training.md#vector-db) ·
+[RAG](../Guides/Basic%20AI%20training.md#rag---retrieval-augmented-generation) ·
+[API fundamentals](../Guides/Building%20with%20AI.md#api-fundamentals)
 
 ---
 

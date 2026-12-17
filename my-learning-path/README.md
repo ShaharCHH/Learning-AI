@@ -6,7 +6,7 @@ Last reviewed: 2026-12-09
 
 Personal 6-month path from "uses AI tools daily" to "designs, deploys and defends an
 end-to-end RAG/agent app on OpenShift AI". This is separate from the team onboarding
-guides in [`Outputs/`](../Outputs) — where a week overlaps them, it links there instead
+guides in [`Guides/`](../Guides) — where a week overlaps them, it links there instead
 of repeating.
 
 ## Goal (June 2027)
